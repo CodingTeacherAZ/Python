@@ -193,3 +193,5 @@ print(savings)
 
 all_accounts = [checking,food, auto, clothing,savings]
 print(create_spend_chart(all_accounts))
+
+print(checking.ledger)
