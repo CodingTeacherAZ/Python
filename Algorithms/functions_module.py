@@ -15,20 +15,7 @@ def largest(a, b, c):
 def describe_age(a):
     return f"You're a(n) {'kid'*(a<13) or 'teenager'*(a<18) or 'adult'*(a<65) or 'elderly'}"
 
-#########
-def split_and_merge(string_, separator):
-    first_list = string_.split(" ")
-    second_list= []
-    for element in first_list:
-        temp_list = []
-        for char in element: 
-            temp_list.append(char)
-        second_list.append(temp_list)
-    for index in range(len(second_list)):
-        second_list[index] = separator.join(second_list[index])
-    final = " ".join(second_list)
 
-    return final
 
 #######   THIS IS COOL!  #######
 def collatz_conjecture(n):

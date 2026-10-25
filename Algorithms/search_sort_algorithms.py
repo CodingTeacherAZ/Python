@@ -25,6 +25,21 @@ The list is unsorted.
 The list contains duplicates.
 The list contains strings or objects.
 '''
+#########  Merge and Split Logic
+def split_and_merge(string_, separator):
+    first_list = string_.split(" ")
+    second_list= []
+    for element in first_list:
+        temp_list = []
+        for char in element: 
+            temp_list.append(char)
+        second_list.append(temp_list)
+    for index in range(len(second_list)):
+        second_list[index] = separator.join(second_list[index])
+    final = " ".join(second_list)
+
+    return final
+
 
 ## Find, Remove, Find.
 def find_remove_find(L: list) -> tuple:
@@ -296,6 +311,8 @@ def binary_search(L: list, v: Any) -> int:
         return left
     else:
         return -1
+    
+
 
 #### built in binary search
 ##  Across 150 tests, built_in_binary_search took an average of  0.0005 ms. . 
@@ -307,6 +324,34 @@ def built_in_binary_search(arr, x):
         return index
     else:
         return -1
+
+
+#### Binary Search
+def binary_search(search_list, value):
+    path_to_target = []
+    low = 0
+    high = len(search_list) - 1
+    
+    while low <= high:
+        mid = (low + high) // 2
+        value_at_middle = search_list[mid]
+        path_to_target.append(value_at_middle)
+        
+        if value == value_at_middle:
+            return path_to_target
+        elif value > value_at_middle:
+            low = mid + 1
+        else:
+            high = mid - 1
+    
+    return [], "Value not found"
+
+print(binary_search([1, 2, 3, 4, 5], 3))
+print(binary_search([1, 2, 3, 4, 5, 9], 4))
+print(binary_search([1, 3, 5, 9, 14, 22], 10))
+
+
+
 
 
 
